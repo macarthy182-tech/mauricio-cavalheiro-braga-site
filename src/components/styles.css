@@ -1,0 +1,321 @@
+/* Estilos para componentes estruturais globais */
+
+/* 1. HEADER / NAVBAR */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  z-index: 100;
+  transition: background-color var(--transition-normal), border var(--transition-normal);
+}
+
+.header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  color: var(--theme-text);
+  font-family: var(--font-serif);
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  letter-spacing: var(--letter-spacing-wide);
+  line-height: var(--line-height-tight);
+}
+
+.brand-oab {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--theme-text-light);
+  margin-top: 2px;
+}
+
+/* Menu de Navegação */
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-6);
+}
+
+.nav-link {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  font-weight: 400;
+  color: var(--theme-text-muted);
+  letter-spacing: var(--letter-spacing-wide);
+  position: relative;
+  padding: 0.5rem 0;
+}
+
+.nav-link:hover,
+.nav-link-active {
+  color: var(--theme-text);
+}
+
+.nav-link-active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background-color: var(--theme-accent);
+}
+
+/* Ações do Header (Tema e Contato) */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+}
+
+.theme-toggle {
+  color: var(--theme-text-muted);
+  transition: color var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-2);
+}
+
+.theme-toggle:hover {
+  color: var(--theme-text);
+}
+
+/* Menu Hambúrguer Mobile */
+.mobile-menu-btn {
+  display: none;
+  color: var(--theme-text);
+}
+
+@media (max-width: 900px) {
+  .nav-menu {
+    display: none; /* Escondido por padrão no mobile */
+  }
+  
+  .mobile-menu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-menu-mobile {
+    position: fixed;
+    top: 80px;
+    left: 0;
+    right: 0;
+    background-color: var(--theme-bg);
+    border-bottom: 1px solid var(--theme-border);
+    padding: var(--spacing-6) var(--spacing-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+    z-index: 99;
+    box-shadow: var(--theme-shadow-active);
+    animation: slideDown var(--transition-normal);
+  }
+}
+
+/* 2. FOOTER PRE-REQUISITOS OAB/LGPD */
+.footer {
+  background-color: var(--theme-bg-alt);
+  border-top: 1px solid var(--theme-border);
+  padding: var(--spacing-16) 0 var(--spacing-8) 0;
+  margin-top: auto;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.5fr;
+  gap: var(--spacing-12);
+  margin-bottom: var(--spacing-12);
+}
+
+@media (max-width: 768px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-8);
+  }
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.footer-logo-title {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-xl);
+  font-weight: 500;
+  color: var(--theme-text);
+}
+
+.footer-description {
+  font-size: var(--font-size-sm);
+  color: var(--theme-text-muted);
+  max-width: 320px;
+}
+
+.footer-heading {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-widest);
+  color: var(--theme-text);
+  margin-bottom: var(--spacing-2);
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+}
+
+.footer-link {
+  font-size: var(--font-size-sm);
+  color: var(--theme-text-muted);
+}
+
+.footer-link:hover {
+  color: var(--theme-text);
+}
+
+.footer-contact-item {
+  font-size: var(--font-size-sm);
+  color: var(--theme-text-muted);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-3);
+  line-height: var(--line-height-normal);
+}
+
+.footer-contact-item svg {
+  margin-top: 0.15rem;
+  color: var(--theme-accent);
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--theme-border-muted);
+  padding-top: var(--spacing-6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--spacing-4);
+}
+
+.footer-copyright {
+  font-size: var(--font-size-xs);
+  color: var(--theme-text-light);
+}
+
+.footer-bottom-links {
+  display: flex;
+  gap: var(--spacing-6);
+  list-style: none;
+}
+
+.footer-bottom-link {
+  font-size: var(--font-size-xs);
+  color: var(--theme-text-light);
+}
+
+.footer-bottom-link:hover {
+  color: var(--theme-text-muted);
+}
+
+/* 3. BREADCRUMBS */
+.breadcrumbs {
+  padding: var(--spacing-6) 0;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  color: var(--theme-text-light);
+  list-style: none;
+}
+
+.breadcrumb-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.breadcrumb-separator {
+  color: var(--theme-border);
+}
+
+.breadcrumb-link:hover {
+  color: var(--theme-text-muted);
+}
+
+.breadcrumb-current {
+  color: var(--theme-text-muted);
+  pointer-events: none;
+}
+
+/* 4. COOKIE BANNER (LGPD) */
+.cookie-banner {
+  position: fixed;
+  bottom: var(--spacing-6);
+  left: var(--spacing-6);
+  right: var(--spacing-6);
+  max-width: 600px;
+  background-color: var(--theme-card-bg);
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius-sm);
+  padding: var(--spacing-6);
+  box-shadow: var(--theme-shadow-premium);
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  animation: slideUp var(--transition-normal);
+}
+
+@media (min-width: 768px) {
+  .cookie-banner {
+    left: var(--spacing-8);
+    bottom: var(--spacing-8);
+  }
+}
+
+.cookie-title {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-lg);
+  font-weight: 500;
+  color: var(--theme-text);
+}
+
+.cookie-text {
+  font-size: var(--font-size-sm);
+  color: var(--theme-text-muted);
+  line-height: var(--line-height-normal);
+}
+
+.cookie-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-4);
+}

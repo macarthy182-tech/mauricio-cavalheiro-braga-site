@@ -1,0 +1,124 @@
+/* Estilos do Painel Administrativo */
+
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--theme-bg);
+  color: var(--theme-text);
+  font-family: var(--font-sans);
+}
+
+/* Sidebar Administrativa */
+.admin-sidebar {
+  width: 260px;
+  background-color: var(--theme-bg-alt);
+  border-right: 1px solid var(--theme-border);
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-6);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.admin-sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  margin-bottom: var(--spacing-12);
+}
+
+.admin-sidebar-title {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  letter-spacing: var(--letter-spacing-wide);
+}
+
+.admin-nav {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+  flex: 1;
+}
+
+.admin-nav-link {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  padding: 0.75rem 1rem;
+  font-size: var(--font-size-sm);
+  color: var(--theme-text-muted);
+  border-radius: var(--radius-xs);
+  transition: all var(--transition-fast);
+}
+
+.admin-nav-link:hover,
+.admin-nav-link-active {
+  color: var(--theme-text);
+  background-color: var(--theme-card-hover);
+}
+
+.admin-nav-link-active {
+  font-weight: 500;
+  border-left: 2px solid var(--theme-accent);
+}
+
+.admin-sidebar-footer {
+  margin-top: auto;
+  border-top: 1px solid var(--theme-border-muted);
+  padding-top: var(--spacing-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+}
+
+/* Painel de Conteúdo */
+.admin-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0; /* Evita quebras de grid horizontais */
+}
+
+.admin-header {
+  height: 70px;
+  border-bottom: 1px solid var(--theme-border-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--spacing-8);
+  background-color: var(--theme-bg);
+}
+
+.admin-header-title {
+  font-size: var(--font-size-md);
+  font-weight: 500;
+  color: var(--theme-text);
+}
+
+.admin-content {
+  flex: 1;
+  padding: var(--spacing-8);
+  overflow-y: auto;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Responsividade Mobile do Admin */
+@media (max-width: 768px) {
+  .admin-layout {
+    flex-direction: column;
+  }
+  
+  .admin-sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+    border-right: none;
+    border-bottom: 1px solid var(--theme-border);
+  }
+}

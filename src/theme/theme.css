@@ -1,0 +1,53 @@
+/* Mapeamento Semântico de Temas */
+
+/* Tema Claro */
+.theme-light {
+  --theme-bg: var(--color-sand-50);
+  --theme-bg-alt: var(--color-sand-100);
+  --theme-text: var(--color-slate-900);
+  --theme-text-muted: var(--color-slate-600);
+  --theme-text-light: var(--color-slate-500);
+  --theme-primary: var(--color-forest-900);
+  --theme-primary-hover: var(--color-forest-800);
+  --theme-secondary: var(--color-forest-500);
+  --theme-accent: var(--color-bronze-600);
+  --theme-accent-hover: var(--color-bronze-700);
+  --theme-accent-bg: var(--color-bronze-100);
+  --theme-border: var(--color-slate-200);
+  --theme-border-muted: var(--color-slate-100);
+  --theme-card-bg: #ffffff;
+  --theme-card-hover: var(--color-sand-100);
+  --theme-input-bg: #ffffff;
+  --theme-input-border: var(--color-slate-300);
+  --theme-navbar-bg: rgba(250, 249, 246, 0.85); /* Glassmorphism claro */
+  --theme-shadow-active: var(--shadow-md);
+  --theme-shadow-premium: var(--shadow-premium);
+  
+  color-scheme: light;
+}
+
+/* Tema Escuro */
+.theme-dark {
+  --theme-bg: #090e0b; /* Fundo floresta ultra escuro, quase preto */
+  --theme-bg-alt: #111a15;
+  --theme-text: var(--color-sand-100);
+  --theme-text-muted: var(--color-slate-400);
+  --theme-text-light: var(--color-slate-500);
+  --theme-primary: var(--color-forest-200);
+  --theme-primary-hover: var(--color-forest-100);
+  --theme-secondary: var(--color-forest-500);
+  --theme-accent: var(--color-bronze-500);
+  --theme-accent-hover: var(--color-bronze-600);
+  --theme-accent-bg: #1b1712;
+  --theme-border: #223027;
+  --theme-border-muted: #16221b;
+  --theme-card-bg: #121815;
+  --theme-card-hover: #19221d;
+  --theme-input-bg: #0d1210;
+  --theme-input-border: #223027;
+  --theme-navbar-bg: rgba(9, 14, 11, 0.85); /* Glassmorphism escuro */
+  --theme-shadow-active: 0 4px 20px rgba(0, 0, 0, 0.3);
+  --theme-shadow-premium: 0 30px 60px rgba(0, 0, 0, 0.5);
+
+  color-scheme: dark;
+}

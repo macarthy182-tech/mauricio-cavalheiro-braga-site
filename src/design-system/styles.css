@@ -1,0 +1,238 @@
+/* Estilos do Design System */
+
+/* 1. BOTÕES PREMIUM */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  letter-spacing: var(--letter-spacing-wide);
+  text-transform: uppercase;
+  border-radius: var(--radius-xs); /* Quadrado refinado clássico */
+  transition: all var(--transition-fast);
+  padding: 0.875rem 1.75rem;
+  border: 1px solid transparent;
+  gap: var(--spacing-2);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-sm {
+  padding: 0.5rem 1rem;
+  font-size: var(--font-size-xs);
+}
+
+.btn-lg {
+  padding: 1.125rem 2.25rem;
+  font-size: var(--font-size-base);
+}
+
+/* Variantes */
+.btn-primary {
+  background-color: var(--theme-primary);
+  color: var(--theme-bg);
+}
+
+.theme-light .btn-primary {
+  color: var(--color-sand-50);
+}
+
+.btn-primary:not(:disabled):hover {
+  background-color: var(--theme-primary-hover);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  border-color: var(--theme-primary);
+  color: var(--theme-primary);
+}
+
+.btn-secondary:not(:disabled):hover {
+  background-color: var(--theme-primary);
+  color: var(--theme-bg);
+}
+
+.theme-light .btn-secondary:not(:disabled):hover {
+  color: var(--color-sand-50);
+}
+
+.btn-accent {
+  background-color: var(--theme-accent);
+  color: var(--color-sand-50);
+}
+
+.btn-accent:not(:disabled):hover {
+  background-color: var(--theme-accent-hover);
+  transform: translateY(-1px);
+}
+
+.btn-text {
+  background-color: transparent;
+  color: var(--theme-text);
+  padding: 0.5rem 0;
+  border-radius: 0;
+  border-bottom: 1px solid transparent;
+  text-transform: none;
+  font-size: var(--font-size-base);
+  font-weight: 400;
+}
+
+.btn-text:not(:disabled):hover {
+  color: var(--theme-accent);
+  border-bottom-color: var(--theme-accent);
+}
+
+/* 2. CAMPOS DE FORMULÁRIO (INPUTS) */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  margin-bottom: var(--spacing-4);
+  width: 100%;
+}
+
+.form-label {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+  color: var(--theme-text-muted);
+}
+
+.form-input,
+.form-textarea,
+.form-select {
+  width: 100%;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  font-weight: 300;
+  padding: 0.875rem 1rem;
+  background-color: var(--theme-input-bg);
+  border: 1px solid var(--theme-input-border);
+  color: var(--theme-text);
+  border-radius: var(--radius-xs);
+  transition: all var(--transition-fast);
+}
+
+.form-input:focus,
+.form-textarea:focus,
+.form-select:focus {
+  border-color: var(--theme-accent);
+  box-shadow: 0 0 0 1px var(--theme-accent);
+}
+
+.form-textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form-error-msg {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  color: #ef4444;
+  margin-top: var(--spacing-1);
+}
+
+.form-input-error {
+  border-color: #ef4444 !important;
+}
+
+/* Checkbox Acessível */
+.form-checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-3);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  font-weight: 300;
+  color: var(--theme-text-muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.form-checkbox-label input {
+  margin-top: 0.25rem;
+}
+
+/* 3. CARDS PREMIUM */
+.card {
+  background-color: var(--theme-card-bg);
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius-sm);
+  padding: var(--spacing-8);
+  transition: all var(--transition-normal);
+  display: flex;
+  flex-direction: column;
+}
+
+.card-interactive {
+  cursor: pointer;
+}
+
+.card-interactive:hover {
+  border-color: var(--theme-accent);
+  background-color: var(--theme-card-hover);
+  transform: translateY(-4px);
+  box-shadow: var(--theme-shadow-active);
+}
+
+/* 4. DIÁLOGOS E MODAIS ACCESÍVEIS */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: var(--spacing-4);
+  animation: fadeIn var(--transition-fast);
+}
+
+.modal-content {
+  background-color: var(--theme-card-bg);
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius-sm);
+  width: 100%;
+  max-width: 600px;
+  padding: var(--spacing-8);
+  box-shadow: var(--theme-shadow-premium);
+  position: relative;
+  animation: slideUp var(--transition-normal);
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: var(--spacing-4);
+  right: var(--spacing-4);
+  color: var(--theme-text-muted);
+  transition: color var(--transition-fast);
+  padding: var(--spacing-2);
+}
+
+.modal-close-btn:hover {
+  color: var(--theme-text);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}

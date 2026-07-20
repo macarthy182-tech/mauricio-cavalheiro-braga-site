@@ -1,0 +1,178 @@
+/* Estilos específicos do Painel Admin */
+
+/* 1. LOGIN SCREEN */
+.login-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  padding: var(--spacing-6);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  background-color: var(--theme-card-bg);
+  border: 1px solid var(--theme-border);
+  padding: var(--spacing-12);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--theme-shadow-premium);
+}
+
+.login-title {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-2xl);
+  margin-bottom: var(--spacing-2);
+  text-align: center;
+}
+
+/* 2. DASHBOARD VIEW */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--spacing-6);
+  margin-bottom: var(--spacing-12);
+}
+
+.stat-card {
+  background-color: var(--theme-card-bg);
+  border: 1px solid var(--theme-border);
+  padding: var(--spacing-6);
+  border-radius: var(--radius-xs);
+}
+
+.stat-label {
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+  color: var(--theme-text-light);
+}
+
+.stat-value {
+  font-size: var(--font-size-3xl);
+  font-family: var(--font-serif);
+  color: var(--theme-text);
+  margin-top: var(--spacing-2);
+}
+
+/* 3. CRUD TABLES & LISTS */
+.admin-table-container {
+  background-color: var(--theme-card-bg);
+  border: 1px solid var(--theme-border);
+  border-radius: var(--radius-xs);
+  overflow-x: auto;
+  margin-bottom: var(--spacing-8);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 1rem 1.5rem;
+  font-size: var(--font-size-sm);
+}
+
+.admin-table th {
+  background-color: var(--theme-bg-alt);
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: var(--font-size-xs);
+  letter-spacing: var(--letter-spacing-wide);
+  border-bottom: 1px solid var(--theme-border);
+  color: var(--theme-text-muted);
+}
+
+.admin-table td {
+  border-bottom: 1px solid var(--theme-border-muted);
+}
+
+.admin-table tr:last-child td {
+  border-bottom: none;
+}
+
+.status-badge {
+  display: inline-flex;
+  padding: 0.25rem 0.5rem;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  border-radius: var(--radius-full);
+}
+
+.status-published {
+  background-color: var(--color-forest-100);
+  color: var(--color-forest-800);
+}
+
+.status-draft {
+  background-color: var(--color-slate-100);
+  color: var(--color-slate-800);
+}
+
+.actions-cell {
+  display: flex;
+  gap: var(--spacing-3);
+}
+
+/* 4. EDITOR VISUAL MARKDOWN */
+.editor-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-8);
+  margin-top: var(--spacing-4);
+}
+
+@media (max-width: 900px) {
+  .editor-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.editor-pane,
+.preview-pane {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.preview-content {
+  border: 1px solid var(--theme-border);
+  background-color: var(--theme-bg-alt);
+  padding: var(--spacing-6);
+  border-radius: var(--radius-xs);
+  min-height: 400px;
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.editor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-6);
+}
+
+.editor-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--theme-border);
+  margin-bottom: var(--spacing-4);
+}
+
+.editor-tab {
+  padding: 0.75rem 1.5rem;
+  font-size: var(--font-size-sm);
+  color: var(--theme-text-muted);
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+
+.editor-tab-active {
+  color: var(--theme-text);
+  border-bottom-color: var(--theme-accent);
+  font-weight: 500;
+}
